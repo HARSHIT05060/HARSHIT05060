@@ -1,0 +1,113 @@
+{
+  "username": "HARSHIT05060",
+  "shortName": "HARSHIT",
+  "role": "Full Stack Developer & MERN Stack Enthusiast",
+  "location": "India",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "Building Payroll & Attendance Management System",
+      "date": "today"
+    },
+    {
+      "message": "Learning MERN Stack & Advanced JS Patterns",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped full-stack React, Node & MongoDB web apps",
+      "date": "last month"
+    },
+    {
+      "message": "Started building web apps with Java, Python & JS",
+      "date": "2023"
+    }
+  ],
+  "stack": [
+    { "name": "HTML5", "icon": "siHtml5" },
+    { "name": "CSS3", "icon": "siCss" },
+    { "name": "JavaScript", "icon": "siJavascript" },
+    { "name": "React", "icon": "siReact" },
+    { "name": "Bootstrap", "icon": "siBootstrap" },
+    { "name": "Material UI", "icon": "siMui" },
+    { "name": "Node.js", "icon": "siNodedotjs" },
+    { "name": "Express", "icon": "siExpress" },
+    { "name": "MongoDB", "icon": "siMongodb" },
+    { "name": "Java", "icon": "customJava" },
+    { "name": "Python", "icon": "siPython" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "GitHub", "icon": "siGithub" },
+    { "name": "Postman", "icon": "siPostman" }
+  ],
+  "projects": [
+    {
+      "name": "Attendance-System",
+      "link": "https://github.com/HARSHIT05060/Attendance-System",
+      "description": "Payroll and attendance management system for tracking teams and work logs.",
+      "language": "JavaScript",
+      "tags": ["MERN", "Payroll", "Web App"]
+    },
+    {
+      "name": "ScoreIt",
+      "link": "https://github.com/HARSHIT05060/ScoreIt",
+      "description": "Interactive scoring and progress tracking application built in JavaScript.",
+      "language": "JavaScript",
+      "tags": ["Frontend", "Tracking", "UI"]
+    },
+    {
+      "name": "Farm2Fresh",
+      "link": "https://github.com/HARSHIT05060/Farm2Fresh",
+      "description": "Farm-to-table web marketplace connecting fresh produce directly to buyers.",
+      "language": "JavaScript",
+      "tags": ["Full Stack", "Node.js", "Store"]
+    },
+    {
+      "name": "Progressive-Blink",
+      "link": "https://github.com/HARSHIT05060/Progressive-Blink",
+      "description": "A modern business website for Secury Solutions delivering trusted security.",
+      "language": "JavaScript",
+      "tags": ["Business", "Security", "Web"]
+    }
+  ],
+  "links": [
+    {
+      "name": "Instagram",
+      "handle": "@harshit.__.07",
+      "url": "https://instagram.com/harshit.__.07/",
+      "icon": "siInstagram"
+    },
+    {
+      "name": "GitHub",
+      "handle": "HARSHIT05060",
+      "url": "https://github.com/HARSHIT05060",
+      "icon": "siGithub"
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "harshit-kapadia",
+      "url": "https://linkedin.com/in/harshit-kapadia-872606228/",
+      "icon": "customLinkedin"
+    },
+    {
+      "name": "Email",
+      "handle": "kapadiaharshit563",
+      "url": "mailto:kapadiaharshit563@gmail.com",
+      "icon": "siGmail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
