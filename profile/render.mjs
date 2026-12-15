@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -90,15 +91,21 @@ async function loadProfileData(config) {
   }
 }
 
-function pictureTag({ baseName, alt, width = "100%" }) {
+function shortFileHash(content) {
+  return crypto.createHash("sha256").update(content).digest("hex").slice(0, 8);
+}
+
+function pictureTag({ baseName, alt, width = "100%", hashes = {} }) {
+  const darkQ = hashes[`${baseName}-dark.svg`] ? `?v=${hashes[`${baseName}-dark.svg`]}` : "";
+  const lightQ = hashes[`${baseName}-light.svg`] ? `?v=${hashes[`${baseName}-light.svg`]}` : "";
   return `<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${baseName}-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${baseName}-light.svg" />
-  <img src="profile/cards/${baseName}-light.svg" alt="${alt}" width="${width}" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${baseName}-dark.svg${darkQ}" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${baseName}-light.svg${lightQ}" />
+  <img src="profile/cards/${baseName}-light.svg${lightQ}" alt="${alt}" width="${width}" />
 </picture>`;
 }
 
-function buildReadme(config) {
+function buildReadme(config, hashes) {
   const projectRows = [];
   for (let i = 0; i < config.projects.length; i += 2) {
     const pair = config.projects.slice(i, i + 2);
@@ -109,6 +116,7 @@ function buildReadme(config) {
           baseName: `project-${idx}`,
           alt: `${p.name}: ${p.description}`,
           width: "49%",
+          hashes,
         })}</a>`;
       })
       .join("\n  ");
@@ -122,6 +130,7 @@ function buildReadme(config) {
         baseName: `link-${idx + 1}`,
         alt: `${l.name} (${l.handle})`,
         width: linkWidth,
+        hashes,
       })}</a>`;
     })
     .join("\n  ");
@@ -131,6 +140,7 @@ ${pictureTag({
   baseName: "header",
   alt: `${config.shortName} - ${config.role}`,
   width: "100%",
+  hashes,
 })}
 </p>
 
@@ -139,6 +149,7 @@ ${pictureTag({
   baseName: "about",
   alt: `About ${config.shortName} as a git log`,
   width: "100%",
+  hashes,
 })}
 </p>
 
@@ -147,6 +158,7 @@ ${pictureTag({
   baseName: "stack",
   alt: `Tech stack for ${config.shortName}`,
   width: "100%",
+  hashes,
 })}
 </p>
 
@@ -155,11 +167,13 @@ ${pictureTag({
     baseName: "stats",
     alt: `GitHub stats for ${config.username}`,
     width: "49%",
+    hashes,
   })}
   ${pictureTag({
     baseName: "languages",
     alt: `Top programming languages for ${config.username}`,
     width: "49%",
+    hashes,
   })}
 </p>
 
@@ -168,6 +182,7 @@ ${pictureTag({
   baseName: "streak",
   alt: `Contribution graph and streak stats for ${config.username}`,
   width: "100%",
+  hashes,
 })}
 </p>
 
@@ -176,6 +191,7 @@ ${pictureTag({
   baseName: "projects-heading",
   alt: "Featured Projects",
   width: "100%",
+  hashes,
 })}
 </p>
 
@@ -190,6 +206,7 @@ ${pictureTag({
   baseName: "footer",
   alt: "git push origin main - Everything up-to-date",
   width: "100%",
+  hashes,
 })}
 </p>
 `;
@@ -217,7 +234,23 @@ function validateSvg(name, content) {
 }
 
 async function main() {
+  const readmeOnly = process.argv.includes("--readme-only");
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, "utf8"));
+  const hashes = {};
+
+  if (readmeOnly) {
+    const files = await fs.readdir(CARDS_DIR);
+    for (const name of files) {
+      if (!name.endsWith(".svg")) continue;
+      const svg = await fs.readFile(path.join(CARDS_DIR, name), "utf8");
+      hashes[name] = shortFileHash(svg);
+    }
+    const readme = buildReadme(config, hashes);
+    await fs.writeFile(README_PATH, readme, "utf8");
+    console.log(`Updated README.md with cache-busting hashes for ${Object.keys(hashes).length} SVG cards.`);
+    return;
+  }
+
   const data = await loadProfileData(config);
 
   await fs.mkdir(CARDS_DIR, { recursive: true });
@@ -289,9 +322,10 @@ async function main() {
   for (const { name, svg } of outputs) {
     validateSvg(name, svg);
     await fs.writeFile(path.join(CARDS_DIR, name), svg, "utf8");
+    hashes[name] = shortFileHash(svg);
   }
 
-  const readme = buildReadme(config);
+  const readme = buildReadme(config, hashes);
   await fs.writeFile(README_PATH, readme, "utf8");
 
   console.log(
