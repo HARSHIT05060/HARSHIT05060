@@ -1,7 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildAvatarGrid } from "./lib/avatar.mjs";
 import { mulberry32 } from "./lib/svg.mjs";
 import {
   renderAboutCard,
@@ -116,12 +115,13 @@ function buildReadme(config) {
     projectRows.push(`<p align="center">\n  ${links}\n</p>`);
   }
 
+  const linkWidth = config.links.length >= 5 ? "19%" : "23%";
   const linkRow = config.links
     .map((l, idx) => {
       return `<a href="${l.url}">${pictureTag({
         baseName: `link-${idx + 1}`,
         alt: `${l.name} (${l.handle})`,
-        width: "23%",
+        width: linkWidth,
       })}</a>`;
     })
     .join("\n  ");
@@ -219,8 +219,6 @@ function validateSvg(name, content) {
 async function main() {
   const config = JSON.parse(await fs.readFile(CONFIG_PATH, "utf8"));
   const data = await loadProfileData(config);
-  const avatarPath = path.resolve(ROOT, config.avatar);
-  const avatar = await buildAvatarGrid(avatarPath, 40);
 
   await fs.mkdir(CARDS_DIR, { recursive: true });
 
@@ -231,7 +229,7 @@ async function main() {
 
     outputs.push({
       name: `header-${mode}.svg`,
-      svg: await renderHeaderCard({ config, avatar, mode, theme }),
+      svg: await renderHeaderCard({ config, mode, theme }),
     });
     outputs.push({
       name: `about-${mode}.svg`,
@@ -239,7 +237,7 @@ async function main() {
     });
     outputs.push({
       name: `stack-${mode}.svg`,
-      svg: await renderStackCard({ config, theme }),
+      svg: await renderStackCard({ config, mode, theme }),
     });
     outputs.push({
       name: `stats-${mode}.svg`,
@@ -284,7 +282,7 @@ async function main() {
 
     outputs.push({
       name: `footer-${mode}.svg`,
-      svg: await renderFooterCard({ theme }),
+      svg: await renderFooterCard({ config, theme }),
     });
   }
 

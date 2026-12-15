@@ -13,15 +13,21 @@ import { renderIcon } from "./icons.mjs";
 import { buildPixelTextGrid } from "./pixel-font.mjs";
 
 const LANG_PALETTE = {
-  light: ["#9A0B10", "#E1141A", "#F06E64", "#F5A79E", "#7A5E5A", "#D9C3BC"],
-  dark: ["#FF5A5E", "#E1141A", "#B5151B", "#7A1015", "#A98F8B", "#4A2C2E"],
+  light: ["#1D4ED8", "#2563EB", "#0284C7", "#D97706", "#475569", "#94A3B8"],
+  dark: ["#3B82F6", "#38BDF8", "#6366F1", "#F59E0B", "#64748B", "#475569"],
+};
+
+const LIGHT_ICON_OVERRIDES = {
+  "#F7DF1E": "#CA8A04",
+  "#61DAFB": "#0284C7",
+  "#94A3B8": "#0F172A",
 };
 
 const REPO_LANG_COLORS = {
-  JavaScript: "#F1E05A",
+  JavaScript: "#F59E0B",
   TypeScript: "#3178C6",
   Python: "#3572A5",
-  Java: "#B07219",
+  Java: "#EA580C",
   HTML: "#E34C26",
   CSS: "#563D7C",
   PHP: "#4F5D95",
@@ -46,39 +52,93 @@ function renderSectionHeader({ title, subtitle, rightText, theme, textTracker, d
   return `${sq}${titleEl}${subEl}${rightEl}`;
 }
 
-export async function renderHeaderCard({ config, avatar, mode, theme }) {
+function buildMonogramCellColor(r, c, theme, mode) {
+  // Corner L-brackets
+  const isTopLeft = (r === 1 && (c === 1 || c === 2)) || (r === 2 && c === 1);
+  const isTopRight = (r === 1 && (c === 18 || c === 19)) || (r === 2 && c === 19);
+  const isBotLeft = (r === 19 && (c === 1 || c === 2)) || (r === 18 && c === 1);
+  const isBotRight = (r === 19 && (c === 18 || c === 19)) || (r === 18 && c === 19);
+  if (isTopRight) return { color: theme.warm, kind: "accent" };
+  if (isTopLeft || isBotLeft || isBotRight) return { color: theme.squares[2], kind: "bracket" };
+
+  // Bold geometric "H" (cols 3..8, rows 4..13)
+  const inH =
+    r >= 4 &&
+    r <= 13 &&
+    (c === 3 || c === 4 || c === 7 || c === 8 || ((c === 5 || c === 6) && (r === 8 || r === 9)));
+  if (inH) {
+    const shade = r <= 5 ? theme.squares[4] : theme.squares[3];
+    return { color: mode === "light" ? theme.squares[4] : shade, kind: "letter" };
+  }
+
+  // Bold geometric "K" (cols 11..17, rows 4..13)
+  const inKStem = r >= 4 && r <= 13 && (c === 11 || c === 12);
+  const inKMid = (r === 8 || r === 9) && c === 13;
+  const inKTopArm =
+    (r === 7 && (c === 14 || c === 15)) ||
+    (r === 6 && (c === 15 || c === 16)) ||
+    (r === 5 && (c === 16 || c === 17)) ||
+    (r === 4 && (c === 16 || c === 17));
+  const inKBotArm =
+    (r === 10 && (c === 14 || c === 15)) ||
+    (r === 11 && (c === 15 || c === 16)) ||
+    (r === 12 && (c === 16 || c === 17)) ||
+    (r === 13 && (c === 16 || c === 17));
+
+  if (inKStem || inKMid || inKTopArm || inKBotArm) {
+    return { color: mode === "light" ? "#0284C7" : theme.accentSoft, kind: "letter" };
+  }
+
+  // Bottom 15-square activity bar (row 16, cols 3..17)
+  if (r === 16 && c >= 3 && c <= 17) {
+    if (c >= 16) return { color: theme.warm, kind: "bar" };
+    const idx = Math.min(4, 1 + Math.floor(((c - 3) / 13) * 3.9));
+    return { color: theme.squares[idx], kind: "bar" };
+  }
+
+  return { color: theme.squares[0], kind: "bg" };
+}
+
+export async function renderHeaderCard({ config, mode, theme }) {
   const width = 1280;
   const height = 420;
   const t = createTextTracker();
 
-  const handleLabel = `> @${config.username}`;
-  const statusLabel = "GITHUB PROFILE";
+  const handleLabel = `> ${config.fullName} · @${config.username}`;
+  const statusLabel = "MERN STACK";
+  const roles = config.roles?.length ? config.roles : [config.role];
   t.regular(handleLabel);
-  t.regular(statusLabel);
+  t.bold(statusLabel);
   t.bold(config.role);
-  const metaLine = `${config.location}  ·  github.com/${config.username}`;
+  for (const r of roles) t.bold(r);
+  const metaLine = `${config.location}  ·  github.com/${config.username}  ·  payroll-mu.vercel.app`;
   t.regular(metaLine);
 
-  // 1. Left: 40x40 Avatar grid
-  const grid = mode === "dark" ? avatar.darkGrid : avatar.lightGrid;
-  const shades = mode === "dark" ? avatar.darkShades : avatar.lightShades;
-  const cell = 7;
-  const gap = 1.8;
-  const pitch = cell + gap;
-  const avatarX = 38;
-  const avatarY = 34;
+  // 1. Left: 21x21 animated HK square-matrix developer emblem
+  const mSize = 21;
+  const mSq = 12.8;
+  const mGap = 3.4;
+  const mPitch = mSq + mGap;
+  const mX = 43.5;
+  const mY = 41.5;
 
-  const avatarRects = [];
-  for (let r = 0; r < avatar.gridSize; r++) {
-    for (let c = 0; c < avatar.gridSize; c++) {
-      const level = grid[r][c];
-      const fill = shades[level];
-      const x = (avatarX + c * pitch).toFixed(1);
-      const y = (avatarY + r * pitch).toFixed(1);
-      const delay = ((r + c) * 0.015).toFixed(3);
-      avatarRects.push(
-        `<rect class="sq" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="1.8" fill="${fill}" style="animation-delay:${delay}s"/>`
-      );
+  const emblemCells = [];
+  for (let r = 0; r < mSize; r++) {
+    for (let c = 0; c < mSize; c++) {
+      const { color, kind } = buildMonogramCellColor(r, c, theme, mode);
+      const x = (mX + c * mPitch).toFixed(1);
+      const y = (mY + r * mPitch).toFixed(1);
+      if (kind === "bg") {
+        emblemCells.push(
+          `<rect x="${x}" y="${y}" width="${mSq}" height="${mSq}" rx="3" fill="${color}" opacity="0.72"/>`
+        );
+      } else {
+        const dist = Math.hypot(r - 9, c - 10);
+        const delay = (0.12 + dist * 0.055).toFixed(3);
+        emblemCells.push(
+          `<rect class="sq" x="${x}" y="${y}" width="${mSq}" height="${mSq}" rx="3" fill="${color}" style="animation-delay:${delay}s"/>`
+        );
+      }
     }
   }
 
@@ -89,12 +149,12 @@ export async function renderHeaderCard({ config, avatar, mode, theme }) {
   const nCell = 14;
   const nGap = 4;
   const nPitch = nCell + nGap;
-  const nameX = 424;
-  const nameY = 82;
+  const nameX = 426;
+  const nameY = 84;
 
   const rand = mulberry32(42060);
-  const baseNameFill = mode === "dark" ? "#FF5A5E" : "#E1141A";
-  const sweepFill = mode === "dark" ? "#FFE5E6" : "#6D060A";
+  const baseNameFill = mode === "dark" ? "#3B82F6" : "#2563EB";
+  const sweepFill = mode === "dark" ? "#BAE6FD" : "#1E3A8A";
 
   const baseCells = [];
   const randOverlays = [];
@@ -111,7 +171,7 @@ export async function renderHeaderCard({ config, avatar, mode, theme }) {
       const roll = rand();
       if (roll > 0.34) {
         const shadeIdx = roll > 0.85 ? 3 : roll > 0.62 ? 2 : 1;
-        const rDelay = ((c * 0.015 + r * 0.02)).toFixed(3);
+        const rDelay = (c * 0.015 + r * 0.02).toFixed(3);
         randOverlays.push(
           `<rect class="rand-sq" x="${x}" y="${y}" width="${nCell}" height="${nCell}" rx="3" fill="${theme.squares[shadeIdx]}" opacity="0" style="animation-delay:${rDelay}s"/>`
         );
@@ -126,6 +186,22 @@ export async function renderHeaderCard({ config, avatar, mode, theme }) {
     }
   }
 
+  // 3. Animated 4-role cycler (inspired by previous README typing banner)
+  const roleAnimations = roles.slice(0, 4).map((roleText, idx) => {
+    const startPct = 10 + idx * 18;
+    const inPct = startPct + 3;
+    const outStartPct = startPct + 16;
+    const outEndPct = startPct + 18;
+    const animName = `roleSlot${idx}`;
+    const kf = `@keyframes ${animName} {
+      0%, ${startPct}% { opacity: 0; transform: translateY(6px); }
+      ${inPct}%, ${outStartPct}% { opacity: 1; transform: translateY(0); }
+      ${outEndPct}%, 100% { opacity: 0; transform: translateY(-6px); }
+    }`;
+    const el = `<text class="role-cycle" x="${nameX + 18}" y="324" font-size="19.5" font-weight="700" fill="${theme.text}" opacity="0" style="animation: ${animName} ${CYCLE_SECONDS}s ease-in-out infinite both;">${escapeXml(roleText)}</text>`;
+    return { kf, el };
+  });
+
   const extraCss = `
     .rand-sq {
       transform-box: fill-box;
@@ -136,6 +212,20 @@ export async function renderHeaderCard({ config, avatar, mode, theme }) {
       transform-box: fill-box;
       transform-origin: center;
       animation: nameSweep ${CYCLE_SECONDS}s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+    }
+    .role-static {
+      animation: roleStaticHide ${CYCLE_SECONDS}s linear infinite both;
+    }
+    .cursor-sq {
+      animation: cursorBlink 1.1s steps(2, start) infinite;
+    }
+    ${roleAnimations.map((r) => r.kf).join("\n")}
+    @keyframes roleStaticHide {
+      0%, 100% { opacity: 0; }
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
     }
     @keyframes randGraph {
       0% { opacity: 0; transform: scale(0.4); }
@@ -154,21 +244,28 @@ export async function renderHeaderCard({ config, avatar, mode, theme }) {
   `;
 
   const body = `
-    <g>${avatarRects.join("")}</g>
+    <rect x="32" y="30" width="362" height="362" rx="16" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.2"/>
+    <g>${emblemCells.join("")}</g>
 
     <g class="fade-hold" style="animation-delay:0.1s">
-      <rect x="${nameX}" y="44" width="10" height="10" rx="2.5" fill="${theme.squares[3]}"/>
+      <rect x="${nameX}" y="44" width="10" height="10" rx="2.5" fill="${theme.accent}"/>
       <text x="${nameX + 18}" y="53.5" font-size="13" font-weight="400" fill="${theme.secondary}">${escapeXml(handleLabel)}</text>
-      <text x="1230" y="53.5" text-anchor="end" font-size="11.5" font-weight="400" fill="${theme.secondary}" letter-spacing="1">${escapeXml(statusLabel)}</text>
+      <rect x="1132" y="38" width="100" height="22" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
+      <text x="1182" y="53" text-anchor="middle" font-size="10.5" font-weight="700" fill="${theme.accent}" letter-spacing="0.7">${escapeXml(statusLabel)}</text>
     </g>
 
     <g>${baseCells.join("")}${randOverlays.join("")}${nameCells.join("")}</g>
 
-    <g class="fade-hold" style="animation-delay:1.1s">
-      <text x="${nameX}" y="324" font-size="20" font-weight="700" fill="${theme.text}">${escapeXml(config.role)}</text>
-      <rect x="${nameX}" y="348" width="10" height="10" rx="2.5" fill="${theme.squares[2]}"/>
-      <rect x="${nameX + 14}" y="348" width="10" height="10" rx="2.5" fill="${theme.squares[4]}"/>
-      <text x="${nameX + 34}" y="357.5" font-size="14.5" font-weight="400" fill="${theme.secondary}">${escapeXml(metaLine)}</text>
+    <g>
+      <rect class="cursor-sq" x="${nameX}" y="311" width="10" height="16" rx="2.5" fill="${theme.accentSoft}" opacity="0"/>
+      <text class="role-static" x="${nameX}" y="324" font-size="18.5" font-weight="700" fill="${theme.text}">${escapeXml(config.role)}</text>
+      ${roleAnimations.map((r) => r.el).join("")}
+    </g>
+
+    <g class="fade-hold" style="animation-delay:0.9s">
+      <rect x="${nameX}" y="348" width="10" height="10" rx="2.5" fill="${theme.accent}"/>
+      <rect x="${nameX + 14}" y="348" width="10" height="10" rx="2.5" fill="${theme.warm}"/>
+      <text x="${nameX + 34}" y="357.5" font-size="13.5" font-weight="400" fill="${theme.secondary}">${escapeXml(metaLine)}</text>
     </g>
   `;
 
@@ -179,7 +276,7 @@ export async function renderHeaderCard({ config, avatar, mode, theme }) {
     extraCss,
     body,
     textTracker: t,
-    title: `${config.shortName} - ${config.role}`,
+    title: `${config.fullName} - ${config.role}`,
   });
 }
 
@@ -215,15 +312,15 @@ export async function renderAboutCard({ config, theme }) {
     t.regular(item.message);
     t.regular(item.date);
 
-    const nodeColor = isHead ? theme.squares[4] : theme.squares[2];
+    const nodeColor = isHead ? theme.warm : theme.squares[3];
     const headBadge = isHead
-      ? `<text x="170" y="${y + 4.5}" font-size="13.5" font-weight="700" fill="${theme.squares[3]}">(HEAD -&gt; main)</text>`
+      ? `<text x="170" y="${y + 4.5}" font-size="13.5" font-weight="700" fill="${theme.accentSoft}">(HEAD -&gt; main)</text>`
       : "";
     const msgX = isHead ? 302 : 170;
 
     return `<g class="fade-hold" style="animation-delay:${delay}s">
       <rect class="sq" x="${branchX - 7}" y="${y - 7}" width="14" height="14" rx="3.5" fill="${nodeColor}" stroke="${theme.card}" stroke-width="2" style="animation-delay:${delay}s"/>
-      <text x="94" y="${y + 4.5}" font-size="14" font-weight="700" fill="${theme.squares[3]}">${escapeXml(hash)}</text>
+      <text x="94" y="${y + 4.5}" font-size="14" font-weight="700" fill="${theme.accent}">${escapeXml(hash)}</text>
       ${headBadge}
       <text x="${msgX}" y="${y + 4.5}" font-size="14.5" font-weight="400" fill="${theme.text}">${escapeXml(item.message)}</text>
       <text x="1244" y="${y + 4.5}" text-anchor="end" font-size="13" font-weight="400" fill="${theme.secondary}">${escapeXml(item.date)}</text>
@@ -246,7 +343,7 @@ export async function renderAboutCard({ config, theme }) {
   });
 }
 
-export async function renderStackCard({ config, theme }) {
+export async function renderStackCard({ config, mode, theme }) {
   const width = 1280;
   const cols = 8;
   const tileW = 136;
@@ -271,8 +368,11 @@ export async function renderStackCard({ config, theme }) {
     const row = Math.floor(i / cols);
     const x = xStart + col * (tileW + gap);
     const y = yStart + row * (tileH + gap);
-    const delay = (0.15 + i * 0.09).toFixed(2);
+    const delay = (0.14 + i * 0.08).toFixed(2);
     const accentShade = theme.squares[1 + (i % 3)];
+    const rawColor = tool.color || theme.accent;
+    const iconColor =
+      mode === "light" ? LIGHT_ICON_OVERRIDES[rawColor] || rawColor : rawColor;
 
     t.regular(tool.name);
 
@@ -280,11 +380,11 @@ export async function renderStackCard({ config, theme }) {
       x: x + (tileW - 32) / 2,
       y: y + 22,
       size: 32,
-      color: theme.text,
+      color: iconColor,
     });
 
     return `<g class="tile-flip" style="animation-delay:${delay}s">
-      <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1.2"/>
+      <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1.2"/>
       <rect x="${x + tileW - 18}" y="${y + 10}" width="8" height="8" rx="2" fill="${accentShade}"/>
       ${iconSvg}
       <text x="${x + tileW / 2}" y="${y + 82}" text-anchor="middle" font-size="12.5" font-weight="400" fill="${theme.text}">${escapeXml(tool.name)}</text>
@@ -358,7 +458,7 @@ export async function renderStatsCard({ stats, isSample, theme }) {
         );
       } else {
         blocks.push(
-          `<rect x="${x}" y="${y}" width="${blockW}" height="${blockH}" rx="3.5" fill="${theme.squares[0]}" opacity="0.45"/>`
+          `<rect x="${x}" y="${y}" width="${blockW}" height="${blockH}" rx="3.5" fill="${theme.squares[0]}" opacity="0.55"/>`
         );
       }
     }
@@ -453,7 +553,7 @@ export async function renderLanguagesCard({ languages, isSample, mode, theme }) 
     const y = gridY + r * pitch;
     const delay = (0.12 + i * 0.022).toFixed(3);
     gridRects.push(
-      `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="4" fill="${theme.squares[0]}" opacity="0.35"/>` +
+      `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="4" fill="${theme.squares[0]}" opacity="0.45"/>` +
         `<rect class="sq" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="4" fill="${cells[i]}" style="animation-delay:${delay}s"/>`
     );
   }
@@ -570,7 +670,6 @@ export async function renderStreakCard({ calendar, isSample, mode, theme }) {
     return 4;
   };
 
-  // Month labels above columns
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const monthLabels = [];
   let lastMonth = -1;
@@ -588,7 +687,6 @@ export async function renderStreakCard({ calendar, isSample, mode, theme }) {
     }
   });
 
-  // Order longest streak dates chronologically for step-by-step highlight
   const longestOrder = new Map();
   let orderIdx = 0;
   for (const w of weeks) {
@@ -599,8 +697,8 @@ export async function renderStreakCard({ calendar, isSample, mode, theme }) {
     }
   }
 
-  const streakColor = mode === "dark" ? "#FF7E82" : "#9A0B10";
-  const streakStroke = mode === "dark" ? "#FFE5E6" : "#4A0508";
+  const streakColor = theme.warm;
+  const streakStroke = mode === "dark" ? "#FEF3C7" : "#92400E";
   const dayRects = [];
   const streakOverlays = [];
 
@@ -624,7 +722,6 @@ export async function renderStreakCard({ calendar, isSample, mode, theme }) {
     });
   });
 
-  // Legend below graph
   t.regular("Less");
   t.regular("More");
   t.regular("Longest streak");
@@ -643,7 +740,6 @@ export async function renderStreakCard({ calendar, isSample, mode, theme }) {
     <text x="238" y="${legendY}" font-size="11" font-weight="400" fill="${theme.secondary}">Longest streak</text>
   </g>`;
 
-  // Right metrics panel
   const statsX = 944;
   const firstDate = weeks[0]?.[0]?.date;
   const lastWeek = weeks[weeks.length - 1] || [];
@@ -654,19 +750,19 @@ export async function renderStreakCard({ calendar, isSample, mode, theme }) {
       title: "Total Contributions",
       value: `${calendar.totalContributions}`,
       sub: `${formatShortDate(firstDate)} – ${formatShortDate(lastDate)}`,
-      shade: theme.squares[2],
+      shade: theme.squares[3],
     },
     {
       title: "Current Streak",
       value: `${current.length} days`,
       sub: current.length > 0 ? `${formatShortDate(current.start)} – ${formatShortDate(current.end)}` : "No active streak",
-      shade: theme.squares[3],
+      shade: theme.accentSoft,
     },
     {
       title: "Longest Streak",
       value: `${longest.length} days`,
       sub: longest.length > 0 ? `${formatShortDate(longest.start)} – ${formatShortDate(longest.end)}` : "—",
-      shade: theme.squares[4],
+      shade: theme.warm,
     },
   ];
 
@@ -678,7 +774,7 @@ export async function renderStreakCard({ calendar, isSample, mode, theme }) {
     t.regular(item.sub);
 
     return `<g class="fade-hold" style="animation-delay:${delay}s">
-      <rect x="${statsX}" y="${y}" width="300" height="56" rx="10" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+      <rect x="${statsX}" y="${y}" width="300" height="56" rx="10" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
       <rect x="${statsX + 12}" y="${y + 16}" width="8" height="24" rx="2.5" fill="${item.shade}"/>
       <text x="${statsX + 30}" y="${y + 23}" font-size="11.5" font-weight="400" fill="${theme.secondary}">${escapeXml(item.title)}</text>
       <text x="${statsX + 30}" y="${y + 42}" font-size="13" font-weight="400" fill="${theme.secondary}">${escapeXml(item.sub)}</text>
@@ -759,9 +855,8 @@ export async function renderProjectCard({ project, index, theme }) {
   for (const tag of project.tags) t.regular(tag);
 
   const delayBase = 0.12 + index * 0.1;
-  const langColor = REPO_LANG_COLORS[project.language] || theme.squares[3];
+  const langColor = REPO_LANG_COLORS[project.language] || theme.accent;
 
-  // Top-right 3x2 decorative squares
   const deco = [];
   for (let i = 0; i < 4; i++) {
     deco.push(
@@ -776,7 +871,6 @@ export async function renderProjectCard({ project, index, theme }) {
     )
     .join("");
 
-  // Tags right-aligned or flowing after language
   let tagCursor = 598;
   const tagSvgs = [];
   for (let i = project.tags.length - 1; i >= 0; i--) {
@@ -784,7 +878,7 @@ export async function renderProjectCard({ project, index, theme }) {
     const pillW = Math.max(54, label.length * 8.2 + 20);
     const px = tagCursor - pillW;
     tagSvgs.unshift(`<g class="sq" style="animation-delay:${(delayBase + 0.25 + i * 0.08).toFixed(2)}s">
-      <rect x="${px}" y="156" width="${pillW}" height="26" rx="6" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+      <rect x="${px}" y="156" width="${pillW}" height="26" rx="6" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
       <text x="${px + pillW / 2}" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="${theme.text}">${escapeXml(label)}</text>
     </g>`);
     tagCursor = px - 8;
@@ -794,7 +888,7 @@ export async function renderProjectCard({ project, index, theme }) {
     ${deco.join("")}
     <g class="fade-hold" style="animation-delay:${delayBase.toFixed(2)}s">
       <text x="28" y="68" font-size="20" font-weight="700" fill="${theme.text}">${escapeXml(project.name)}</text>
-      <text x="598" y="66" text-anchor="end" font-size="18" font-weight="400" fill="${theme.squares[3]}">↗</text>
+      <text x="598" y="66" text-anchor="end" font-size="18" font-weight="400" fill="${theme.accent}">↗</text>
       ${descSvg}
     </g>
     <g class="fade-hold" style="animation-delay:${(delayBase + 0.2).toFixed(2)}s">
@@ -815,30 +909,31 @@ export async function renderProjectCard({ project, index, theme }) {
 }
 
 export async function renderLinkCard({ link, index, theme }) {
-  const width = 296;
-  const height = 94;
+  const width = 244;
+  const height = 90;
   const t = createTextTracker();
 
   t.bold(link.name);
   t.regular(link.handle);
 
-  const delay = (0.1 + index * 0.12).toFixed(2);
+  const delay = (0.1 + index * 0.1).toFixed(2);
+  const iconColor = link.color || theme.accent;
   const iconSvg = renderIcon(link.icon, {
-    x: 32,
-    y: 33,
-    size: 28,
-    color: theme.squares[3],
+    x: 24,
+    y: 31,
+    size: 26,
+    color: iconColor,
   });
 
   const body = `
     <g class="sq" style="animation-delay:${delay}s">
-      <rect x="20" y="21" width="52" height="52" rx="12" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+      <rect x="14" y="21" width="46" height="46" rx="11" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
       ${iconSvg}
     </g>
-    <g class="fade-hold" style="animation-delay:${(0.16 + index * 0.12).toFixed(2)}s">
-      <text x="88" y="43" font-size="16" font-weight="700" fill="${theme.text}">${escapeXml(link.name)}</text>
-      <text x="88" y="65" font-size="12" font-weight="400" fill="${theme.secondary}">${escapeXml(link.handle)}</text>
-      <rect x="266" y="18" width="10" height="10" rx="2.5" fill="${theme.squares[2]}"/>
+    <g class="fade-hold" style="animation-delay:${(0.16 + index * 0.1).toFixed(2)}s">
+      <text x="72" y="42" font-size="14.5" font-weight="700" fill="${theme.text}">${escapeXml(link.name)}</text>
+      <text x="72" y="62" font-size="11" font-weight="400" fill="${theme.secondary}">${escapeXml(link.handle)}</text>
+      <rect x="218" y="16" width="9" height="9" rx="2.5" fill="${theme.squares[2]}"/>
     </g>
   `;
 
@@ -852,15 +947,17 @@ export async function renderLinkCard({ link, index, theme }) {
   });
 }
 
-export async function renderFooterCard({ theme }) {
+export async function renderFooterCard({ config, theme }) {
   const width = 1280;
   const height = 114;
   const t = createTextTracker();
 
   const cmd = "$ git push origin main";
   const doneMsg = "Everything up-to-date";
+  const quote = config.quote ? `"${config.quote}"` : "";
   t.bold(cmd);
   t.bold(doneMsg);
+  if (quote) t.regular(quote);
 
   const barCount = 32;
   const barX = 36;
@@ -874,17 +971,22 @@ export async function renderFooterCard({ theme }) {
     const delay = (0.35 + i * 0.045).toFixed(3);
     const shadeIdx = Math.min(4, 1 + Math.floor((i / (barCount - 1)) * 3.9));
     progressSquares.push(
-      `<rect x="${x}" y="${barY}" width="${sq}" height="${sq}" rx="4" fill="${theme.squares[0]}" opacity="0.45"/>` +
+      `<rect x="${x}" y="${barY}" width="${sq}" height="${sq}" rx="4" fill="${theme.squares[0]}" opacity="0.55"/>` +
         `<rect class="sq" x="${x}" y="${barY}" width="${sq}" height="${sq}" rx="4" fill="${theme.squares[shadeIdx]}" style="animation-delay:${delay}s"/>`
     );
   }
 
   const doneDelay = (0.35 + barCount * 0.045 + 0.15).toFixed(2);
+  const quoteEl = quote
+    ? `<text class="fade-hold" x="1244" y="38" text-anchor="end" font-size="12" font-weight="400" fill="${theme.secondary}" style="animation-delay:0.4s">${escapeXml(quote)}</text>`
+    : "";
+
   const body = `
     <text class="fade-hold" x="36" y="40" font-size="15" font-weight="700" fill="${theme.text}" style="animation-delay:0.1s">${escapeXml(cmd)}</text>
+    ${quoteEl}
     ${progressSquares.join("")}
     <g class="fade-hold" style="animation-delay:${doneDelay}s">
-      <rect x="896" y="${barY + 2}" width="16" height="16" rx="4" fill="${theme.squares[3]}"/>
+      <rect x="896" y="${barY + 2}" width="16" height="16" rx="4" fill="${theme.accent}"/>
       <text x="922" y="${barY + 15.5}" font-size="15" font-weight="700" fill="${theme.text}">${escapeXml(doneMsg)}</text>
     </g>
   `;

@@ -1,42 +1,53 @@
 {
   "username": "HARSHIT05060",
+  "fullName": "HARSHIT KAPADIA",
   "shortName": "HARSHIT",
-  "role": "Full Stack Developer & MERN Stack Enthusiast",
+  "monogram": "HK",
+  "role": "Full Stack Developer · MERN Stack Enthusiast · Problem Solver",
+  "roles": [
+    "Full Stack Developer",
+    "MERN Stack Enthusiast",
+    "Problem Solver",
+    "Always Learning"
+  ],
   "location": "India",
   "avatar": "profile/avatar.jpg",
+  "quote": "Code is like humor. When you have to explain it, it's bad.",
   "about": [
     {
-      "message": "Building Payroll & Attendance Management System",
+      "message": "Building Payroll & Attendance Management System (payroll-mu.vercel.app)",
       "date": "today"
     },
     {
-      "message": "Learning MERN Stack & Advanced JS Patterns",
+      "message": "Learning MERN Stack Development & Advanced JavaScript Patterns",
       "date": "this week"
     },
     {
-      "message": "Shipped full-stack React, Node & MongoDB web apps",
+      "message": "Crafting full-stack web apps with React.js, Node.js, Express & MongoDB",
       "date": "last month"
     },
     {
-      "message": "Started building web apps with Java, Python & JS",
+      "message": "Solving DSA & building web apps with Java, Python & JavaScript",
       "date": "2023"
     }
   ],
   "stack": [
-    { "name": "HTML5", "icon": "siHtml5" },
-    { "name": "CSS3", "icon": "siCss" },
-    { "name": "JavaScript", "icon": "siJavascript" },
-    { "name": "React", "icon": "siReact" },
-    { "name": "Bootstrap", "icon": "siBootstrap" },
-    { "name": "Material UI", "icon": "siMui" },
-    { "name": "Node.js", "icon": "siNodedotjs" },
-    { "name": "Express", "icon": "siExpress" },
-    { "name": "MongoDB", "icon": "siMongodb" },
-    { "name": "Java", "icon": "customJava" },
-    { "name": "Python", "icon": "siPython" },
-    { "name": "Git", "icon": "siGit" },
-    { "name": "GitHub", "icon": "siGithub" },
-    { "name": "Postman", "icon": "siPostman" }
+    { "name": "HTML5", "icon": "siHtml5", "color": "#E34F26" },
+    { "name": "CSS3", "icon": "siCss", "color": "#1572B6" },
+    { "name": "JavaScript", "icon": "siJavascript", "color": "#F7DF1E" },
+    { "name": "TypeScript", "icon": "siTypescript", "color": "#3178C6" },
+    { "name": "React", "icon": "siReact", "color": "#61DAFB" },
+    { "name": "Bootstrap", "icon": "siBootstrap", "color": "#7952B3" },
+    { "name": "Material UI", "icon": "siMui", "color": "#007FFF" },
+    { "name": "Node.js", "icon": "siNodedotjs", "color": "#5FA04E" },
+    { "name": "Express", "icon": "siExpress", "color": "#94A3B8" },
+    { "name": "MongoDB", "icon": "siMongodb", "color": "#47A248" },
+    { "name": "Java", "icon": "customJava", "color": "#F89820" },
+    { "name": "Python", "icon": "siPython", "color": "#3776AB" },
+    { "name": "Git", "icon": "siGit", "color": "#F05032" },
+    { "name": "GitHub", "icon": "siGithub", "color": "#94A3B8" },
+    { "name": "Postman", "icon": "siPostman", "color": "#FF6C37" },
+    { "name": "Vercel", "icon": "siVercel", "color": "#94A3B8" }
   ],
   "projects": [
     {
@@ -70,44 +81,63 @@
   ],
   "links": [
     {
-      "name": "Instagram",
-      "handle": "@harshit.__.07",
-      "url": "https://instagram.com/harshit.__.07/",
-      "icon": "siInstagram"
+      "name": "LinkedIn",
+      "handle": "harshit-kapadia",
+      "url": "https://linkedin.com/in/harshit-kapadia-872606228/",
+      "icon": "customLinkedin",
+      "color": "#0A66C2"
     },
     {
       "name": "GitHub",
       "handle": "HARSHIT05060",
       "url": "https://github.com/HARSHIT05060",
-      "icon": "siGithub"
+      "icon": "siGithub",
+      "color": "#38BDF8"
     },
     {
-      "name": "LinkedIn",
-      "handle": "harshit-kapadia",
-      "url": "https://linkedin.com/in/harshit-kapadia-872606228/",
-      "icon": "customLinkedin"
+      "name": "Instagram",
+      "handle": "@harshit.__.07",
+      "url": "https://instagram.com/harshit.__.07/",
+      "icon": "siInstagram",
+      "color": "#E4405F"
+    },
+    {
+      "name": "Resume",
+      "handle": "View PDF",
+      "url": "https://harshit-kapadiaresume.tiiny.site",
+      "icon": "customResume",
+      "color": "#F59E0B"
     },
     {
       "name": "Email",
       "handle": "kapadiaharshit563",
       "url": "mailto:kapadiaharshit563@gmail.com",
-      "icon": "siGmail"
+      "icon": "siGmail",
+      "color": "#EA4335"
     }
   ],
   "theme": {
     "light": {
-      "card": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "secondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "card": "#FFFFFF",
+      "surface": "#F4F7FB",
+      "border": "#DCE4F0",
+      "text": "#0F172A",
+      "secondary": "#475569",
+      "accent": "#2563EB",
+      "accentSoft": "#38BDF8",
+      "warm": "#F59E0B",
+      "squares": ["#E8EEF6", "#BFDBFE", "#60A5FA", "#2563EB", "#1D4ED8"]
     },
     "dark": {
-      "card": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "secondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "card": "#131B2B",
+      "surface": "#192338",
+      "border": "#26334D",
+      "text": "#F8FAFC",
+      "secondary": "#94A3B8",
+      "accent": "#3B82F6",
+      "accentSoft": "#38BDF8",
+      "warm": "#F59E0B",
+      "squares": ["#1B263B", "#1E3A5F", "#1D4ED8", "#3B82F6", "#60A5FA"]
     }
   }
 }

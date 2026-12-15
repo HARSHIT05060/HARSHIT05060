@@ -75,42 +75,42 @@
     100% { stroke-dashoffset: var(--len, 200); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .rand-sq, .streak-hi {
+    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .rand-sq, .streak-hi, .role-static, .role-cycle, .cursor-sq {
       animation: none !important;
       transform: none !important;
     }
-    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .streak-hi {
+    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .streak-hi, .role-static {
       opacity: 1 !important;
       stroke-dashoffset: 0 !important;
     }
-    .rand-sq {
+    .rand-sq, .role-cycle, .cursor-sq {
       opacity: 0 !important;
     }
   }
 
     
   </style>
-  <rect x="0.75" y="0.75" width="628.5" height="208.5" rx="16" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="628.5" height="208.5" rx="16" fill="#FFFFFF" stroke="#DCE4F0" stroke-width="1.5"/>
   
-    <rect class="sq" x="28" y="28" width="10" height="10" rx="2.5" fill="#F08A80" style="animation-delay:0.22s"/><rect class="sq" x="42" y="28" width="10" height="10" rx="2.5" fill="#E1141A" style="animation-delay:0.28s"/><rect class="sq" x="56" y="28" width="10" height="10" rx="2.5" fill="#9A0B10" style="animation-delay:0.34s"/><rect class="sq" x="70" y="28" width="10" height="10" rx="2.5" fill="#F7C6BF" style="animation-delay:0.40s"/>
+    <rect class="sq" x="28" y="28" width="10" height="10" rx="2.5" fill="#60A5FA" style="animation-delay:0.22s"/><rect class="sq" x="42" y="28" width="10" height="10" rx="2.5" fill="#2563EB" style="animation-delay:0.28s"/><rect class="sq" x="56" y="28" width="10" height="10" rx="2.5" fill="#1D4ED8" style="animation-delay:0.34s"/><rect class="sq" x="70" y="28" width="10" height="10" rx="2.5" fill="#BFDBFE" style="animation-delay:0.40s"/>
     <g class="fade-hold" style="animation-delay:0.22s">
-      <text x="28" y="68" font-size="20" font-weight="700" fill="#1E0B0C">ScoreIt</text>
-      <text x="598" y="66" text-anchor="end" font-size="18" font-weight="400" fill="#E1141A">↗</text>
-      <text x="28" y="102" font-size="14" font-weight="400" fill="#7A5E5A">Interactive scoring and progress tracking application</text><text x="28" y="125" font-size="14" font-weight="400" fill="#7A5E5A">built in JavaScript.</text>
+      <text x="28" y="68" font-size="20" font-weight="700" fill="#0F172A">ScoreIt</text>
+      <text x="598" y="66" text-anchor="end" font-size="18" font-weight="400" fill="#2563EB">↗</text>
+      <text x="28" y="102" font-size="14" font-weight="400" fill="#475569">Interactive scoring and progress tracking application</text><text x="28" y="125" font-size="14" font-weight="400" fill="#475569">built in JavaScript.</text>
     </g>
     <g class="fade-hold" style="animation-delay:0.42s">
-      <rect x="28" y="163" width="12" height="12" rx="3" fill="#F1E05A"/>
-      <text x="48" y="173.5" font-size="13" font-weight="400" fill="#1E0B0C">JavaScript</text>
+      <rect x="28" y="163" width="12" height="12" rx="3" fill="#F59E0B"/>
+      <text x="48" y="173.5" font-size="13" font-weight="400" fill="#0F172A">JavaScript</text>
     </g>
     <g class="sq" style="animation-delay:0.47s">
-      <rect x="356.79999999999995" y="156" width="85.6" height="26" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-      <text x="399.59999999999997" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#1E0B0C">Frontend</text>
+      <rect x="356.79999999999995" y="156" width="85.6" height="26" rx="6" fill="#F4F7FB" stroke="#DCE4F0" stroke-width="1"/>
+      <text x="399.59999999999997" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A">Frontend</text>
     </g><g class="sq" style="animation-delay:0.55s">
-      <rect x="450.4" y="156" width="85.6" height="26" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-      <text x="493.2" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#1E0B0C">Tracking</text>
+      <rect x="450.4" y="156" width="85.6" height="26" rx="6" fill="#F4F7FB" stroke="#DCE4F0" stroke-width="1"/>
+      <text x="493.2" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A">Tracking</text>
     </g><g class="sq" style="animation-delay:0.63s">
-      <rect x="544" y="156" width="54" height="26" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-      <text x="571" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#1E0B0C">UI</text>
+      <rect x="544" y="156" width="54" height="26" rx="6" fill="#F4F7FB" stroke="#DCE4F0" stroke-width="1"/>
+      <text x="571" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#0F172A">UI</text>
     </g>
   
 </svg>

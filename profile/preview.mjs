@@ -30,10 +30,11 @@ function buildSectionHtml(config, mode) {
     projPairs.push(`<div class="row-pair">${items}</div>`);
   }
 
+  const linkWidth = config.links.length >= 5 ? "19%" : "23.5%";
   const linkItems = config.links
     .map(
       (l, i) =>
-        `<a href="${escapeHtml(l.url)}" target="_blank" rel="noreferrer" style="display:inline-block;width:23.5%;"><img src="/cards/link-${i + 1}-${suffix}.svg" alt="${escapeHtml(l.name)}" style="width:100%;display:block;" /></a>`
+        `<a href="${escapeHtml(l.url)}" target="_blank" rel="noreferrer" style="display:inline-block;width:${linkWidth};"><img src="/cards/link-${i + 1}-${suffix}.svg" alt="${escapeHtml(l.name)}" style="width:100%;display:block;" /></a>`
     )
     .join("\n");
 
@@ -97,8 +98,8 @@ function buildHtml(config) {
       font-weight: 600;
     }
     button.active {
-      background: #e1141a;
-      border-color: #e1141a;
+      background: #2563eb;
+      border-color: #2563eb;
       color: #ffffff;
     }
     main {

@@ -152,15 +152,15 @@ const BASE_ANIMATION_CSS = `
     100% { stroke-dashoffset: var(--len, 200); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .rand-sq, .streak-hi {
+    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .rand-sq, .streak-hi, .role-static, .role-cycle, .cursor-sq {
       animation: none !important;
       transform: none !important;
     }
-    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .streak-hi {
+    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .streak-hi, .role-static {
       opacity: 1 !important;
       stroke-dashoffset: 0 !important;
     }
-    .rand-sq {
+    .rand-sq, .role-cycle, .cursor-sq {
       opacity: 0 !important;
     }
   }

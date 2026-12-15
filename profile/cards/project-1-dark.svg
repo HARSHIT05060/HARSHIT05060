@@ -75,42 +75,42 @@
     100% { stroke-dashoffset: var(--len, 200); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .rand-sq, .streak-hi {
+    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .rand-sq, .streak-hi, .role-static, .role-cycle, .cursor-sq {
       animation: none !important;
       transform: none !important;
     }
-    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .streak-hi {
+    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .streak-hi, .role-static {
       opacity: 1 !important;
       stroke-dashoffset: 0 !important;
     }
-    .rand-sq {
+    .rand-sq, .role-cycle, .cursor-sq {
       opacity: 0 !important;
     }
   }
 
     
   </style>
-  <rect x="0.75" y="0.75" width="628.5" height="208.5" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="628.5" height="208.5" rx="16" fill="#131B2B" stroke="#26334D" stroke-width="1.5"/>
   
-    <rect class="sq" x="28" y="28" width="10" height="10" rx="2.5" fill="#5A0D12" style="animation-delay:0.12s"/><rect class="sq" x="42" y="28" width="10" height="10" rx="2.5" fill="#9A1218" style="animation-delay:0.18s"/><rect class="sq" x="56" y="28" width="10" height="10" rx="2.5" fill="#E1141A" style="animation-delay:0.24s"/><rect class="sq" x="70" y="28" width="10" height="10" rx="2.5" fill="#FF5A5E" style="animation-delay:0.30s"/>
+    <rect class="sq" x="28" y="28" width="10" height="10" rx="2.5" fill="#1E3A5F" style="animation-delay:0.12s"/><rect class="sq" x="42" y="28" width="10" height="10" rx="2.5" fill="#1D4ED8" style="animation-delay:0.18s"/><rect class="sq" x="56" y="28" width="10" height="10" rx="2.5" fill="#3B82F6" style="animation-delay:0.24s"/><rect class="sq" x="70" y="28" width="10" height="10" rx="2.5" fill="#60A5FA" style="animation-delay:0.30s"/>
     <g class="fade-hold" style="animation-delay:0.12s">
-      <text x="28" y="68" font-size="20" font-weight="700" fill="#FBF3EC">Attendance-System</text>
-      <text x="598" y="66" text-anchor="end" font-size="18" font-weight="400" fill="#E1141A">↗</text>
-      <text x="28" y="102" font-size="14" font-weight="400" fill="#A98F8B">Payroll and attendance management system for tracking</text><text x="28" y="125" font-size="14" font-weight="400" fill="#A98F8B">teams and work logs.</text>
+      <text x="28" y="68" font-size="20" font-weight="700" fill="#F8FAFC">Attendance-System</text>
+      <text x="598" y="66" text-anchor="end" font-size="18" font-weight="400" fill="#3B82F6">↗</text>
+      <text x="28" y="102" font-size="14" font-weight="400" fill="#94A3B8">Payroll and attendance management system for tracking</text><text x="28" y="125" font-size="14" font-weight="400" fill="#94A3B8">teams and work logs.</text>
     </g>
     <g class="fade-hold" style="animation-delay:0.32s">
-      <rect x="28" y="163" width="12" height="12" rx="3" fill="#F1E05A"/>
-      <text x="48" y="173.5" font-size="13" font-weight="400" fill="#FBF3EC">JavaScript</text>
+      <rect x="28" y="163" width="12" height="12" rx="3" fill="#F59E0B"/>
+      <text x="48" y="173.5" font-size="13" font-weight="400" fill="#F8FAFC">JavaScript</text>
     </g>
     <g class="sq" style="animation-delay:0.37s">
-      <rect x="373.20000000000005" y="156" width="54" height="26" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="400.20000000000005" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#FBF3EC">MERN</text>
+      <rect x="373.20000000000005" y="156" width="54" height="26" rx="6" fill="#192338" stroke="#26334D" stroke-width="1"/>
+      <text x="400.20000000000005" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#F8FAFC">MERN</text>
     </g><g class="sq" style="animation-delay:0.45s">
-      <rect x="435.20000000000005" y="156" width="77.39999999999999" height="26" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="473.90000000000003" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#FBF3EC">Payroll</text>
+      <rect x="435.20000000000005" y="156" width="77.39999999999999" height="26" rx="6" fill="#192338" stroke="#26334D" stroke-width="1"/>
+      <text x="473.90000000000003" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#F8FAFC">Payroll</text>
     </g><g class="sq" style="animation-delay:0.53s">
-      <rect x="520.6" y="156" width="77.39999999999999" height="26" rx="6" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
-      <text x="559.3000000000001" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#FBF3EC">Web App</text>
+      <rect x="520.6" y="156" width="77.39999999999999" height="26" rx="6" fill="#192338" stroke="#26334D" stroke-width="1"/>
+      <text x="559.3000000000001" y="173" text-anchor="middle" font-size="11.5" font-weight="400" fill="#F8FAFC">Web App</text>
     </g>
   
 </svg>

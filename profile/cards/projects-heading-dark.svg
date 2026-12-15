@@ -75,26 +75,26 @@
     100% { stroke-dashoffset: var(--len, 200); opacity: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .rand-sq, .streak-hi {
+    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .rand-sq, .streak-hi, .role-static, .role-cycle, .cursor-sq {
       animation: none !important;
       transform: none !important;
     }
-    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .streak-hi {
+    .sq, .drop-sq, .tile-flip, .fade-hold, .line-draw, .name-sq, .streak-hi, .role-static {
       opacity: 1 !important;
       stroke-dashoffset: 0 !important;
     }
-    .rand-sq {
+    .rand-sq, .role-cycle, .cursor-sq {
       opacity: 0 !important;
     }
   }
 
     
   </style>
-  <rect x="0.75" y="0.75" width="1278.5" height="82.5" rx="16" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1278.5" height="82.5" rx="16" fill="#131B2B" stroke="#26334D" stroke-width="1.5"/>
   
-    <rect class="sq" x="36" y="35" width="12" height="12" rx="3" fill="#5A0D12" style="animation-delay:0.08s"/><rect class="sq" x="52" y="35" width="12" height="12" rx="3" fill="#9A1218" style="animation-delay:0.16s"/><rect class="sq" x="68" y="35" width="12" height="12" rx="3" fill="#E1141A" style="animation-delay:0.24s"/><rect class="sq" x="84" y="35" width="12" height="12" rx="3" fill="#FF5A5E" style="animation-delay:0.32s"/>
-    <text class="fade-hold" x="114" y="46" font-size="15" font-weight="700" fill="#FBF3EC" letter-spacing="1" style="animation-delay:0.15s">PROJECTS</text>
-    <text class="fade-hold" x="214" y="46" font-size="12.5" font-weight="400" fill="#A98F8B" style="animation-delay:0.25s">selected repositories · click any card to open</text>
-    <text class="fade-hold" x="1244" y="46" text-anchor="end" font-size="12.5" font-weight="400" fill="#A98F8B" style="animation-delay:0.3s">4 repos</text>
+    <rect class="sq" x="36" y="35" width="12" height="12" rx="3" fill="#1E3A5F" style="animation-delay:0.08s"/><rect class="sq" x="52" y="35" width="12" height="12" rx="3" fill="#1D4ED8" style="animation-delay:0.16s"/><rect class="sq" x="68" y="35" width="12" height="12" rx="3" fill="#3B82F6" style="animation-delay:0.24s"/><rect class="sq" x="84" y="35" width="12" height="12" rx="3" fill="#60A5FA" style="animation-delay:0.32s"/>
+    <text class="fade-hold" x="114" y="46" font-size="15" font-weight="700" fill="#F8FAFC" letter-spacing="1" style="animation-delay:0.15s">PROJECTS</text>
+    <text class="fade-hold" x="214" y="46" font-size="12.5" font-weight="400" fill="#94A3B8" style="animation-delay:0.25s">selected repositories · click any card to open</text>
+    <text class="fade-hold" x="1244" y="46" text-anchor="end" font-size="12.5" font-weight="400" fill="#94A3B8" style="animation-delay:0.3s">4 repos</text>
   
 </svg>
