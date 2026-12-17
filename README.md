@@ -37,9 +37,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=a3dc8682" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=630c69bc" />
-  <img src="profile/cards/streak-light.svg?v=630c69bc" alt="Contribution graph and streak stats for HARSHIT05060" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=6264ba6f" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=c80828d7" />
+  <img src="profile/cards/streak-light.svg?v=c80828d7" alt="Contribution graph and streak stats for HARSHIT05060" width="100%" />
 </picture>
 </p>
 
