@@ -24,9 +24,9 @@
 
 <p align="center">
   <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=6f42459b" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=3981e047" />
-  <img src="profile/cards/stats-light.svg?v=3981e047" alt="GitHub stats for HARSHIT05060" width="49%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=caf5e7bb" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=d28cb9f0" />
+  <img src="profile/cards/stats-light.svg?v=d28cb9f0" alt="GitHub stats for HARSHIT05060" width="49%" />
 </picture>
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=ce296d3c" />
@@ -37,9 +37,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=4c592273" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=69c6ecc7" />
-  <img src="profile/cards/streak-light.svg?v=69c6ecc7" alt="Contribution graph and streak stats for HARSHIT05060" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=298c2853" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=c09fcc44" />
+  <img src="profile/cards/streak-light.svg?v=c09fcc44" alt="Contribution graph and streak stats for HARSHIT05060" width="100%" />
 </picture>
 </p>
 
