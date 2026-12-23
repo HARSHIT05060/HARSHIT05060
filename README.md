@@ -24,22 +24,22 @@
 
 <p align="center">
   <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=2c4a3be0" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=d7482c99" />
-  <img src="profile/cards/stats-light.svg?v=d7482c99" alt="GitHub stats for HARSHIT05060" width="49%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=4c25f6fe" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=41cea2f7" />
+  <img src="profile/cards/stats-light.svg?v=41cea2f7" alt="GitHub stats for HARSHIT05060" width="49%" />
 </picture>
   <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=ce296d3c" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=7f1052e7" />
-  <img src="profile/cards/languages-light.svg?v=7f1052e7" alt="Top programming languages for HARSHIT05060" width="49%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=a916febd" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg?v=6dc6af1c" />
+  <img src="profile/cards/languages-light.svg?v=6dc6af1c" alt="Top programming languages for HARSHIT05060" width="49%" />
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=6429128f" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=b26daabf" />
-  <img src="profile/cards/streak-light.svg?v=b26daabf" alt="Contribution graph and streak stats for HARSHIT05060" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=4a2acce1" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=9e210de8" />
+  <img src="profile/cards/streak-light.svg?v=9e210de8" alt="Contribution graph and streak stats for HARSHIT05060" width="100%" />
 </picture>
 </p>
 
